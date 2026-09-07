@@ -8,7 +8,8 @@ const footerLinks = [
   { label: "Future Lobos", href: "/future-lobos" },
   { label: "Schedule", href: "/schedule" },
   { label: "Fundraising", href: "/fundraising" },
-  { label: "Player Info", href: "/info" },
+  { label: "Player Info", href: "/player-info" },
+  { label: "Parent Info", href: "/parent-info" },
   { label: "Photos", href: "/photos" },
 ];
 
