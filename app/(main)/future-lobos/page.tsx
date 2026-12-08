@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import { getSeasonYear } from "@/lib/season";
 
 export const metadata: Metadata = { title: "Future Lobos | Conifer Lobos Baseball" };
 
 export default function FutureLobosPage() {
+  const seasonYear = getSeasonYear();
   return (
     <>
       {/* Hero */}
@@ -42,11 +44,11 @@ export default function FutureLobosPage() {
               <strong>Location:</strong> Conifer High School Baseball Fields
             </p>
             <p className="font-barlow text-[#4A4A4A] text-sm">
-              <strong>Dates:</strong> Check back for 2025 dates
+              <strong>Dates:</strong> Check back for {seasonYear} dates
             </p>
           </div>
           <a
-            href="mailto:boosters@coniferlobos.com"
+            href="mailto:coniferbaseballboosters@gmail.com"
             className="inline-block mt-6 bg-[#1B5E20] text-white font-barlow font-semibold uppercase text-sm px-6 py-3 rounded hover:bg-[#1B5E20]/85 transition-colors"
           >
             Register / Get Info
@@ -95,7 +97,7 @@ export default function FutureLobosPage() {
             information.
           </p>
           <a
-            href="mailto:coach@coniferlobos.com"
+            href="mailto:coachdandreger@gmail.com"
             className="inline-block mt-6 border-2 border-[#1B5E20] text-[#1B5E20] font-barlow font-semibold uppercase text-sm px-6 py-3 rounded hover:bg-[#1B5E20] hover:text-white transition-colors"
           >
             Contact Coaches

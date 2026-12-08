@@ -238,19 +238,19 @@ export default async function HomePage() {
           <h2 className="font-barlow-condensed font-bold uppercase text-[#111111] text-4xl mb-10">
             Contact Us
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             <div className="bg-[#F5F0E4] border border-[#e0d8c8] rounded-xl p-6">
               <p className="font-barlow font-semibold uppercase text-[11px] tracking-[0.1em] text-[#9E9E9E] mb-1">
                 Head Coach
               </p>
               <p className="font-barlow font-semibold text-[#111111]">
-                Conifer Lobos Baseball
+                Coach Dreger
               </p>
               <a
-                href="mailto:coach@coniferlobos.com"
+                href="mailto:coachdandreger@gmail.com"
                 className="font-barlow text-[#1B5E20] hover:underline text-sm"
               >
-                coach@coniferlobos.com
+                coachdandreger@gmail.com
               </a>
             </div>
             <div className="bg-[#F5F0E4] border border-[#e0d8c8] rounded-xl p-6">
@@ -261,11 +261,26 @@ export default async function HomePage() {
                 Booster Club
               </p>
               <a
-                href="mailto:boosters@coniferlobos.com"
+                href="mailto:coniferbaseballboosters@gmail.com"
                 className="font-barlow text-[#1B5E20] hover:underline text-sm"
               >
-                boosters@coniferlobos.com
+                coniferbaseballboosters@gmail.com
               </a>
+            </div>
+            <div className="bg-[#F5F0E4] border border-[#e0d8c8] rounded-xl p-6">
+              <p className="font-barlow font-semibold uppercase text-[11px] tracking-[0.1em] text-[#9E9E9E] mb-1">
+                Treasurer
+              </p>
+              <p className="font-barlow font-semibold text-[#111111]">
+                Booster Treasurer
+              </p>
+              <a
+                href="mailto:cbb.treas@gmail.com"
+                className="font-barlow text-[#1B5E20] hover:underline text-sm"
+              >
+                cbb.treas@gmail.com
+              </a>
+              <p className="font-barlow text-[#9E9E9E] text-xs mt-2">P. O. Box 125, Conifer, CO 80433-0125</p>
             </div>
             <div className="bg-[#F5F0E4] border border-[#e0d8c8] rounded-xl p-6">
               <p className="font-barlow font-semibold uppercase text-[#9E9E9E] text-[11px] tracking-[0.1em] mb-1">

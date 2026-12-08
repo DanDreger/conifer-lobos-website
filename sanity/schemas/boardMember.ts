@@ -10,6 +10,7 @@ export const boardMember = defineType({
     defineField({ name: "email", title: "Email", type: "string" }),
     defineField({ name: "photo", title: "Photo", type: "image", options: { hotspot: true } }),
     defineField({ name: "isCurrent", title: "Current Member", type: "boolean", initialValue: true }),
+    defineField({ name: "order", title: "Display Order", type: "number" }),
   ],
   preview: {
     select: { title: "name", subtitle: "role", media: "photo" },

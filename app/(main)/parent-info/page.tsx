@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { client } from "@/lib/sanity";
-import { faqsQuery } from "@/lib/queries";
+import { faqsQuery, keyDatesQuery } from "@/lib/queries";
+import { getSeasonYear } from "@/lib/season";
 import { PortableText } from "@portabletext/react";
 import PlayerEquipment from "@/components/shared/PlayerEquipment";
 import CommunicationPolicy from "@/components/shared/CommunicationPolicy";
@@ -13,8 +14,12 @@ export const metadata: Metadata = {
 };
 export const revalidate = 60;
 
-async function getFaqs() {
-  return client.fetch(faqsQuery).catch(() => []);
+async function getData() {
+  const [faqs, keyDates] = await Promise.all([
+    client.fetch(faqsQuery).catch(() => []),
+    client.fetch(keyDatesQuery).catch(() => []),
+  ]);
+  return { faqs, keyDates };
 }
 
 const anchorNav = [
@@ -27,7 +32,8 @@ const anchorNav = [
 ];
 
 export default async function ParentInfoPage() {
-  const faqs = await getFaqs();
+  const { faqs, keyDates } = await getData();
+  const seasonYear = getSeasonYear();
 
   return (
     <>
@@ -145,29 +151,30 @@ export default async function ParentInfoPage() {
             Player &amp; Parent Checklist
           </h2>
 
-          {/* Important Dates callout */}
+          {/* Important Dates callout — CMS driven */}
           <div className="bg-[#C8EFCA] border border-[#7BC47F] rounded-xl p-6 mb-8">
             <p className="font-barlow font-semibold uppercase text-[11px] tracking-[0.1em] text-[#1B5E20] mb-4">
-              Important 2026 Dates
+              Important {seasonYear} Dates
             </p>
-            <ul className="space-y-2">
-              {[
-                { date: "Feb 9", detail: "Gear store closes" },
-                { date: "Feb 23", detail: "Registration deadline + physical due" },
-                { date: "Feb 23–25", detail: "Tryouts 4–6pm @ Conifer HS — cuts Feb 25" },
-                { date: "Mar 2", detail: "L3 Schedule announced" },
-                { date: "Mar 3", detail: "Final rosters + hat money + jersey deposit due" },
-                { date: "Mar 21–26", detail: "Spring Training Trip" },
-                { date: "Apr 15", detail: "Varsity @ Coors Field" },
-                { date: "May 12", detail: "End of Season" },
-                { date: "May 15–16", detail: "First Round of Playoffs" },
-              ].map((item, i) => (
-                <li key={i} className="flex items-start gap-3 font-barlow text-sm">
-                  <span className="flex-shrink-0 font-semibold text-[#1B5E20] w-20">{item.date}</span>
-                  <span className="text-[#4A4A4A]">{item.detail}</span>
-                </li>
-              ))}
-            </ul>
+            {keyDates.length === 0 ? (
+              <p className="font-barlow text-[#4A4A4A] text-sm">Dates will be announced soon.</p>
+            ) : (
+              <ul className="space-y-2">
+                {keyDates.map((item: any) => {
+                  const d = new Date(item.date + "T12:00:00");
+                  const label = d.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+                  return (
+                    <li key={item._id} className="flex items-start gap-3 font-barlow text-sm">
+                      <span className="flex-shrink-0 font-semibold text-[#1B5E20] w-20">{label}</span>
+                      <span className="text-[#4A4A4A]">
+                        {item.label}
+                        {item.notes && <span className="text-[#9E9E9E]"> — {item.notes}</span>}
+                      </span>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
           </div>
 
           <ul className="space-y-3">

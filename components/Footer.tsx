@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { getCurrentYear } from "@/lib/season";
 
 const footerLinks = [
   { label: "Varsity", href: "/team#varsity" },
@@ -71,7 +72,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-10 pt-6 border-t border-white/10 text-center text-xs">
-          &copy; 2025 Conifer Lobos Baseball Boosters. All rights reserved.
+          &copy; {getCurrentYear()} Conifer Lobos Baseball Boosters. All rights reserved.
         </div>
       </div>
     </footer>

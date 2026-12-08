@@ -5,7 +5,8 @@ export const latestNewsQuery = `*[_type == "news" && isActive == true] | order(p
 export const allNewsQuery = `*[_type == "news" && isActive == true] | order(publishedAt desc)`;
 export const playersQuery = `*[_type == "player" && isActive == true] | order(jerseyNumber asc)`;
 export const coachesQuery = `*[_type == "coach"] | order(order asc)`;
-export const boardMembersQuery = `*[_type == "boardMember" && isCurrent == true]`;
+export const boardMembersQuery = `*[_type == "boardMember" && isCurrent == true] | order(order asc)`;
+export const keyDatesQuery = `*[_type == "keyDate"] | order(date asc)`;
 export const gamesQuery = `*[_type == "game"] | order(date asc)`;
 export const meetingMinutesQuery = `*[_type == "meetingMinutes"] | order(date desc)`;
 export const sponsorsQuery = `*[_type == "sponsor" && isActive == true] | order(tier asc)`;

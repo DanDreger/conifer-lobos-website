@@ -2,6 +2,7 @@ import Image from "next/image";
 import type { Metadata } from "next";
 import { client, urlFor } from "@/lib/sanity";
 import { playersQuery, coachesQuery } from "@/lib/queries";
+import { getSeasonYear } from "@/lib/season";
 
 export const metadata: Metadata = { title: "Team | Conifer Lobos Baseball" };
 export const revalidate = 60;
@@ -109,13 +110,14 @@ function CoachCard({ coach }: { coach: any }) {
 
 export default async function TeamPage() {
   const { players, coaches } = await getData();
+  const seasonYear = getSeasonYear();
 
   return (
     <>
       {/* Hero */}
       <section className="bg-[#111111] py-20">
         <div className="max-w-7xl mx-auto px-4">
-          <p className="font-dancing text-[#C8EFCA] text-3xl mb-2">2025</p>
+          <p className="font-dancing text-[#C8EFCA] text-3xl mb-2">{seasonYear}</p>
           <div className="w-10 h-[3px] bg-[#1B5E20] mb-4" />
           <h1 className="font-barlow-condensed font-black text-white uppercase text-6xl">
             Our Pack

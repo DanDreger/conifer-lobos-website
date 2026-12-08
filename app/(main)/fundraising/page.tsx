@@ -201,7 +201,7 @@ export default function FundraisingPage() {
             The camp is a consistently successful fundraiser for the program — a great way to support Lobo Baseball while introducing the next generation to the game.
           </p>
           <a
-            href="mailto:boosters@coniferlobos.com"
+            href="mailto:coniferbaseballboosters@gmail.com"
             className="inline-block mt-6 bg-[#1B5E20] hover:bg-[#1B5E20]/85 text-white font-barlow font-semibold uppercase text-sm px-6 py-3 rounded transition-colors"
           >
             Get Camp Info

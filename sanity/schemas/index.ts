@@ -7,6 +7,7 @@ import { news } from "./news";
 import { meetingMinutes } from "./meetingMinutes";
 import { sponsor } from "./sponsor";
 import { faq } from "./faq";
+import { keyDate } from "./keyDate";
 
 export const schemas = [
   player,
@@ -18,4 +19,5 @@ export const schemas = [
   meetingMinutes,
   sponsor,
   faq,
+  keyDate,
 ];

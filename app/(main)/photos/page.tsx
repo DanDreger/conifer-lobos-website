@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import { getSeasonYear } from "@/lib/season";
 
 export const metadata: Metadata = { title: "Photos | Conifer Lobos Baseball" };
 
 export default function PhotosPage() {
+  const seasonYear = getSeasonYear();
   return (
     <>
       {/* Hero */}
@@ -20,7 +22,7 @@ export default function PhotosPage() {
       <section className="bg-white py-16">
         <div className="max-w-4xl mx-auto px-4">
           <p className="font-barlow text-[#4A4A4A] text-base leading-relaxed mb-8">
-            Browse photos from our 2025 season, games, events, and team
+            Browse photos from our {seasonYear} season, games, events, and team
             activities. Our shared Google Photos album is updated throughout the
             year by coaches, parents, and the Boosters.
           </p>
@@ -46,10 +48,10 @@ export default function PhotosPage() {
           <p className="font-barlow text-[#9E9E9E] text-sm mt-6">
             To update the Google Photos link, contact the webmaster at{" "}
             <a
-              href="mailto:boosters@coniferlobos.com"
+              href="mailto:coniferbaseballboosters@gmail.com"
               className="text-[#1B5E20] hover:underline"
             >
-              boosters@coniferlobos.com
+              coniferbaseballboosters@gmail.com
             </a>
             .
           </p>
