@@ -1,8 +1,9 @@
-import Image from "next/image";
 import type { Metadata } from "next";
-import { client, urlFor } from "@/lib/sanity";
+import { client } from "@/lib/sanity";
 import { boardMembersQuery, meetingMinutesQuery } from "@/lib/queries";
 import { getSeasonYear } from "@/lib/season";
+import PersonImage from "@/components/PersonImage";
+import MinutesList from "./MinutesList";
 
 export const metadata: Metadata = { title: "Boosters | Conifer Lobos Baseball" };
 export const revalidate = 60;
@@ -15,37 +16,6 @@ async function getData() {
   return { boardMembers, minutes };
 }
 
-function formatDate(dateStr: string) {
-  return new Date(dateStr).toLocaleDateString("en-US", {
-    month: "long",
-    day: "numeric",
-    year: "numeric",
-  });
-}
-
-
-const resources = [
-  {
-    title: "Mission Statement",
-    description: "The Conifer Lobos Baseball Boosters mission and core values.",
-    href: "/docs/mission-statement.pdf",
-  },
-  {
-    title: "Booster Bylaws",
-    description: "Governing structure, elections, financial oversight, and meeting procedures.",
-    href: "/docs/booster-bylaws.pdf",
-  },
-  {
-    title: "Board Member Duties",
-    description: "Responsibilities for each board officer position.",
-    href: "/docs/board-member-duties.pdf",
-  },
-  {
-    title: "Financial Aid",
-    description: "Information about financial assistance for families who need support.",
-    href: "/docs/financial-aid.pdf",
-  },
-];
 
 export default async function BoostersPage() {
   const { boardMembers, minutes } = await getData();
@@ -119,22 +89,15 @@ export default async function BoostersPage() {
                 key={member._id}
                 className="bg-[#F5F0E4] border border-[#e0d8c8] rounded-xl p-5 flex items-center gap-4"
               >
-                {member.photo ? (
-                  <Image
-                    src={urlFor(member.photo).width(112).height(112).fit("crop").url()}
+                <div className="relative w-14 h-14 rounded-full overflow-hidden flex-shrink-0">
+                  <PersonImage
+                    photo={member.photo}
                     alt={member.name}
-                    width={56}
-                    height={56}
-                    unoptimized
-                    className="rounded-full object-cover flex-shrink-0"
+                    sanityWidth={112}
+                    sanityHeight={112}
+                    className="object-cover object-top"
                   />
-                ) : (
-                  <div className="w-14 h-14 rounded-full bg-[#1B5E20] flex-shrink-0 flex items-center justify-center">
-                    <span className="font-barlow-condensed font-bold text-white text-xl uppercase">
-                      {member.name[0]}
-                    </span>
-                  </div>
-                )}
+                </div>
                 <div>
                   <p className="font-barlow font-semibold text-[#111111] text-sm">
                     {member.name}
@@ -157,93 +120,65 @@ export default async function BoostersPage() {
         </div>
       </section>
 
-      {/* Resources */}
+      {/* Documents — Meeting Minutes + Bylaws */}
       <section className="bg-[#F5F0E4] py-16">
         <div className="max-w-7xl mx-auto px-4">
-          <p className="font-barlow font-semibold uppercase text-[11px] tracking-[0.1em] text-[#9E9E9E] mb-2">
-            Downloads
-          </p>
-          <h2 className="font-barlow-condensed font-bold uppercase text-[#111111] text-4xl mb-10">
-            Resources
-          </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
-            {resources.map((r) => (
-              <a
-                key={r.href}
-                href={r.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="bg-white border border-[#e0d8c8] rounded-xl p-6 flex flex-col gap-3 hover:border-[#1B5E20] transition-colors group"
-              >
-                <div className="w-10 h-10 rounded-lg bg-[#C8EFCA] flex items-center justify-center flex-shrink-0">
-                  <svg className="w-5 h-5 text-[#1B5E20]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
-                  </svg>
-                </div>
-                <div>
-                  <p className="font-barlow font-semibold text-[#111111] text-sm group-hover:text-[#1B5E20] transition-colors">
-                    {r.title}
-                  </p>
-                  <p className="font-barlow text-[#9E9E9E] text-xs mt-1 leading-relaxed">
-                    {r.description}
-                  </p>
-                </div>
-                <span className="font-barlow font-semibold text-xs uppercase text-[#1B5E20] mt-auto">
-                  Download PDF →
-                </span>
-              </a>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Meeting Minutes */}
-      <section className="bg-white py-16">
-        <div className="max-w-3xl mx-auto px-4">
           <p className="font-barlow font-semibold uppercase text-[11px] tracking-[0.1em] text-[#9E9E9E] mb-2">
             Documents
           </p>
           <h2 className="font-barlow-condensed font-bold uppercase text-[#111111] text-4xl mb-10">
-            Meeting Minutes
+            Resources
           </h2>
-          {minutes.length === 0 ? (
-            <p className="font-barlow text-[#9E9E9E]">
-              Meeting minutes will be posted here.
-            </p>
-          ) : (
-            <div className="space-y-3">
-              {minutes.map((m: any) => (
-                <div
-                  key={m._id}
-                  className="bg-[#F5F0E4] border border-[#e0d8c8] rounded-xl p-4 flex items-center justify-between gap-4"
-                >
-                  <div>
-                    <p className="font-barlow font-semibold text-[#111111] text-sm">
-                      {m.title}
-                    </p>
-                    <p className="font-barlow text-[#9E9E9E] text-xs mt-0.5">
-                      {m.date && formatDate(m.date)}
-                    </p>
-                  </div>
-                  {m.file?.asset?.url && (
-                    <a
-                      href={m.file.asset.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex-shrink-0 bg-[#1B5E20] text-white font-barlow font-semibold uppercase text-xs px-3 py-1.5 rounded hover:bg-[#1B5E20]/85 transition-colors"
-                    >
-                      Download PDF
-                    </a>
-                  )}
-                </div>
-              ))}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+            {/* Meeting Minutes */}
+            <div className="bg-white border border-[#e0d8c8] rounded-xl p-6">
+              <p className="font-barlow font-semibold uppercase text-[11px] tracking-[0.1em] text-[#9E9E9E] mb-1">
+                Recent
+              </p>
+              <h3 className="font-barlow-condensed font-bold uppercase text-[#111111] text-2xl mb-5">
+                Meeting Minutes
+              </h3>
+              <MinutesList minutes={minutes} />
             </div>
-          )}
+
+            {/* Bylaws */}
+            <div className="bg-white border border-[#e0d8c8] rounded-xl p-6 flex flex-col gap-5">
+              <div>
+                <p className="font-barlow font-semibold uppercase text-[11px] tracking-[0.1em] text-[#9E9E9E] mb-1">
+                  Governing Document
+                </p>
+                <h3 className="font-barlow-condensed font-bold uppercase text-[#111111] text-2xl">
+                  Booster Bylaws
+                </h3>
+              </div>
+              <div className="flex items-start gap-4">
+                <div className="w-12 h-12 rounded-lg bg-[#C8EFCA] flex items-center justify-center flex-shrink-0">
+                  <svg className="w-6 h-6 text-[#1B5E20]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                  </svg>
+                </div>
+                <div>
+                  <p className="font-barlow font-semibold text-[#111111] text-sm">Booster Bylaws</p>
+                  <p className="font-barlow text-[#9E9E9E] text-xs mt-1 leading-relaxed">
+                    Governing structure, elections, financial oversight, and meeting procedures.
+                  </p>
+                </div>
+              </div>
+              <a
+                href="/docs/booster-bylaws.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center bg-[#1B5E20] text-white font-barlow font-semibold uppercase text-sm px-5 py-2.5 rounded-lg hover:bg-[#1B5E20]/85 transition-colors"
+              >
+                Download PDF
+              </a>
+            </div>
+          </div>
         </div>
       </section>
 
       {/* Contact */}
-      <section className="bg-[#F5F0E4] py-16">
+      <section className="bg-white py-16">
         <div className="max-w-3xl mx-auto px-4">
           <p className="font-barlow font-semibold uppercase text-[11px] tracking-[0.1em] text-[#9E9E9E] mb-2">
             Get in Touch
