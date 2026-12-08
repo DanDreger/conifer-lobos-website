@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" fill="#1B5E20"/>
+  <!-- head -->
+  <circle cx="100" cy="76" r="34" fill="#C8EFCA"/>
+  <!-- shoulders / torso -->
+  <path d="M0 200 C0 148 42 128 100 128 C158 128 200 148 200 200 Z" fill="#C8EFCA"/>
+</svg>

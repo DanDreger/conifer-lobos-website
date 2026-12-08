@@ -1,8 +1,8 @@
-import Image from "next/image";
 import type { Metadata } from "next";
-import { client, urlFor } from "@/lib/sanity";
+import { client } from "@/lib/sanity";
 import { playersQuery, coachesQuery } from "@/lib/queries";
 import { getSeasonYear } from "@/lib/season";
+import PersonImage from "@/components/PersonImage";
 
 export const metadata: Metadata = { title: "Team | Conifer Lobos Baseball" };
 export const revalidate = 60;
@@ -35,18 +35,13 @@ function RosterCard({ player, index }: { player: any; index: number }) {
     <div className="bg-white border border-[#e0e0e0] rounded-xl overflow-hidden">
       {/* Card header — taller for better photo + watermark visibility */}
       <div className="relative h-52 overflow-hidden" style={{ background: headerBg }}>
-        {/* Photo fills header; unoptimized bypasses Next.js optimizer so
-            Sanity CDN handles transforms (fixes SVG + format issues) */}
-        {player.photo && (
-          <Image
-            src={urlFor(player.photo).width(400).height(416).fit("crop").url()}
-            alt={player.photo.alt || player.name}
-            fill
-            unoptimized
-            className="object-cover object-top"
-          />
-        )}
-        {/* Jersey number watermark — rendered above photo via z-10 */}
+        <PersonImage
+          photo={player.photo}
+          alt={player.photo?.alt || player.name}
+          sanityWidth={400}
+          sanityHeight={416}
+        />
+        {/* Jersey number watermark — rendered above photo/placeholder via z-10 */}
         <span
           className="font-lalezar absolute right-2 top-1/2 -translate-y-1/2 text-white select-none pointer-events-none z-10"
           style={{ fontSize: "104px", opacity: 0.2, lineHeight: 1 }}
@@ -80,15 +75,12 @@ function CoachCard({ coach }: { coach: any }) {
     <div className="flex flex-col md:flex-row rounded-xl overflow-hidden border-l-4 border-[#1B5E20] bg-[#F5F0E4]">
       {/* Headshot — full width on mobile, stretches to full card height on desktop */}
       <div className="relative w-full h-52 md:w-[200px] md:h-auto md:self-stretch flex-shrink-0 bg-[#111111]">
-        {coach.headshot && (
-          <Image
-            src={urlFor(coach.headshot).width(400).height(480).fit("crop").url()}
-            alt={coach.name}
-            fill
-            unoptimized
-            className="object-cover object-top"
-          />
-        )}
+        <PersonImage
+          photo={coach.headshot}
+          alt={coach.name}
+          sanityWidth={400}
+          sanityHeight={480}
+        />
       </div>
       {/* Text — white bg for contrast against cream card */}
       <div className="bg-white flex-1 p-6 md:p-8 flex flex-col justify-center">
