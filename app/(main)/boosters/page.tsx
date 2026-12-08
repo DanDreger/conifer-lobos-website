@@ -23,14 +23,6 @@ function formatDate(dateStr: string) {
   });
 }
 
-const ROLE_ORDER = [
-  "Treasurer",
-  "Secretary",
-  "Senior Rep",
-  "Junior Rep",
-  "Sophomore Rep",
-  "Freshman Rep",
-];
 
 const resources = [
   {
@@ -106,63 +98,61 @@ export default async function BoostersPage() {
             Board Members
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
-            {/* President — always shown as open vacancy */}
-            <div className="bg-[#F5F0E4] border border-[#e0d8c8] rounded-xl p-5 flex items-center gap-4 opacity-70">
-              <div className="w-14 h-14 rounded-full bg-[#e0d8c8] flex-shrink-0 flex items-center justify-center">
-                <span className="font-barlow-condensed font-bold text-[#9E9E9E] text-xl uppercase">P</span>
-              </div>
-              <div>
-                <p className="font-barlow font-semibold text-[#9E9E9E] text-sm italic">Position Open</p>
-                <p className="font-barlow font-semibold uppercase text-[11px] tracking-[0.1em] text-[#1B5E20] mt-0.5">
-                  President
-                </p>
-              </div>
-            </div>
-
-            {/* CMS-driven roles in defined order */}
-            {ROLE_ORDER.map((role) => {
-              const member = boardMembers.find((m: any) => m.role === role);
-              if (!member) return null;
-              return (
-                <div
-                  key={member._id}
-                  className="bg-[#F5F0E4] border border-[#e0d8c8] rounded-xl p-5 flex items-center gap-4"
-                >
-                  {member.photo ? (
-                    <Image
-                      src={urlFor(member.photo).width(112).height(112).fit("crop").url()}
-                      alt={member.name}
-                      width={56}
-                      height={56}
-                      unoptimized
-                      className="rounded-full object-cover flex-shrink-0"
-                    />
-                  ) : (
-                    <div className="w-14 h-14 rounded-full bg-[#1B5E20] flex-shrink-0 flex items-center justify-center">
-                      <span className="font-barlow-condensed font-bold text-white text-xl uppercase">
-                        {member.name[0]}
-                      </span>
-                    </div>
-                  )}
-                  <div>
-                    <p className="font-barlow font-semibold text-[#111111] text-sm">
-                      {member.name}
-                    </p>
-                    <p className="font-barlow font-semibold uppercase text-[11px] tracking-[0.1em] text-[#1B5E20] mt-0.5">
-                      {member.role}
-                    </p>
-                    {member.email && (
-                      <a
-                        href={`mailto:${member.email}`}
-                        className="font-barlow text-[#9E9E9E] text-xs hover:text-[#1B5E20] transition-colors"
-                      >
-                        {member.email}
-                      </a>
-                    )}
-                  </div>
+            {/* President vacancy card — only when no CMS member holds the President role */}
+            {!boardMembers.some((m: any) => m.role === "President") && (
+              <div className="bg-[#F5F0E4] border border-[#e0d8c8] rounded-xl p-5 flex items-center gap-4 opacity-70">
+                <div className="w-14 h-14 rounded-full bg-[#e0d8c8] flex-shrink-0 flex items-center justify-center">
+                  <span className="font-barlow-condensed font-bold text-[#9E9E9E] text-xl uppercase">P</span>
                 </div>
-              );
-            })}
+                <div>
+                  <p className="font-barlow font-semibold text-[#9E9E9E] text-sm italic">Position Open</p>
+                  <p className="font-barlow font-semibold uppercase text-[11px] tracking-[0.1em] text-[#1B5E20] mt-0.5">
+                    President
+                  </p>
+                </div>
+              </div>
+            )}
+
+            {/* All CMS members, already sorted by order asc from the query */}
+            {boardMembers.map((member: any) => (
+              <div
+                key={member._id}
+                className="bg-[#F5F0E4] border border-[#e0d8c8] rounded-xl p-5 flex items-center gap-4"
+              >
+                {member.photo ? (
+                  <Image
+                    src={urlFor(member.photo).width(112).height(112).fit("crop").url()}
+                    alt={member.name}
+                    width={56}
+                    height={56}
+                    unoptimized
+                    className="rounded-full object-cover flex-shrink-0"
+                  />
+                ) : (
+                  <div className="w-14 h-14 rounded-full bg-[#1B5E20] flex-shrink-0 flex items-center justify-center">
+                    <span className="font-barlow-condensed font-bold text-white text-xl uppercase">
+                      {member.name[0]}
+                    </span>
+                  </div>
+                )}
+                <div>
+                  <p className="font-barlow font-semibold text-[#111111] text-sm">
+                    {member.name}
+                  </p>
+                  <p className="font-barlow font-semibold uppercase text-[11px] tracking-[0.1em] text-[#1B5E20] mt-0.5">
+                    {member.role}
+                  </p>
+                  {member.email && (
+                    <a
+                      href={`mailto:${member.email}`}
+                      className="font-barlow text-[#9E9E9E] text-xs hover:text-[#1B5E20] transition-colors"
+                    >
+                      {member.email}
+                    </a>
+                  )}
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
