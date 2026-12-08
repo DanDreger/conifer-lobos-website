@@ -1,0 +1,508 @@
+{
+  "_note": "Roster import for Conifer Lobos site. gradYear is derived from last season's grade (Fr=2029, So=2028, Jr=2027). Seniors from last season omitted. Players on both varsity and JV lists are placed on varsity only. Games: 2027 season, times America/Denver. Placeholder 4:00 PM used where time was TBD (see notes).",
+  "players": [
+    {
+      "name": "Brodie Masciangelo",
+      "jerseyNumber": 14,
+      "positions": [
+        "P",
+        "1B"
+      ],
+      "team": "varsity",
+      "gradYear": 2027
+    },
+    {
+      "name": "Luke Tamburlin",
+      "jerseyNumber": 17,
+      "positions": [
+        "OF",
+        "P"
+      ],
+      "team": "varsity",
+      "gradYear": 2027
+    },
+    {
+      "name": "Ethan Ellis",
+      "jerseyNumber": 18,
+      "positions": [
+        "C"
+      ],
+      "team": "varsity",
+      "gradYear": 2028
+    },
+    {
+      "name": "Jack Evans",
+      "jerseyNumber": 20,
+      "positions": [
+        "2B"
+      ],
+      "team": "varsity",
+      "gradYear": 2029
+    },
+    {
+      "name": "McKade Tracy",
+      "jerseyNumber": 26,
+      "positions": [
+        "3B",
+        "SS",
+        "P",
+        "2B"
+      ],
+      "team": "varsity",
+      "gradYear": 2028
+    },
+    {
+      "name": "Kellan Barr",
+      "jerseyNumber": 27,
+      "positions": [
+        "OF",
+        "P"
+      ],
+      "team": "varsity",
+      "gradYear": 2028
+    },
+    {
+      "name": "Mateo Cisneros",
+      "jerseyNumber": 1,
+      "positions": [],
+      "team": "jv",
+      "gradYear": 2029
+    },
+    {
+      "name": "Blake Bowlin",
+      "jerseyNumber": 4,
+      "positions": [],
+      "team": "jv",
+      "gradYear": 2029
+    },
+    {
+      "name": "Isaak Antanies",
+      "jerseyNumber": 5,
+      "positions": [],
+      "team": "jv",
+      "gradYear": 2028
+    },
+    {
+      "name": "Mason Squires",
+      "jerseyNumber": 6,
+      "positions": [],
+      "team": "jv",
+      "gradYear": 2028
+    },
+    {
+      "name": "Asher Reinstein",
+      "jerseyNumber": 8,
+      "positions": [],
+      "team": "jv",
+      "gradYear": 2028
+    },
+    {
+      "name": "Zane Arndt",
+      "jerseyNumber": 9,
+      "positions": [],
+      "team": "jv",
+      "gradYear": 2028
+    },
+    {
+      "name": "Jack Barr",
+      "jerseyNumber": 10,
+      "positions": [],
+      "team": "jv",
+      "gradYear": 2029
+    },
+    {
+      "name": "Arend Warne",
+      "jerseyNumber": 11,
+      "positions": [],
+      "team": "jv",
+      "gradYear": 2029
+    },
+    {
+      "name": "Dalton Fisher",
+      "jerseyNumber": 24,
+      "positions": [],
+      "team": "jv",
+      "gradYear": 2027
+    },
+    {
+      "name": "Huckleberry Dow",
+      "jerseyNumber": 25,
+      "positions": [],
+      "team": "jv",
+      "gradYear": 2028,
+      "aliases": [
+        "Huck Dow"
+      ]
+    },
+    {
+      "name": "Corbin Barker",
+      "jerseyNumber": 26,
+      "positions": [],
+      "team": "jv",
+      "gradYear": 2029
+    },
+    {
+      "name": "Marshall Kitchner",
+      "jerseyNumber": 28,
+      "positions": [],
+      "team": "jv",
+      "gradYear": 2029
+    }
+  ],
+  "coaches": [
+    {
+      "name": "Dan Dreger",
+      "title": "Head Coach",
+      "order": 1,
+      "bio": "Dan Dreger is the head coach of the Conifer Lobos, now in his fourth season with the program. Before Conifer, he coached as an assistant at D'Evelyn High School, SFSU, Gateway High School in San Francisco, and Tamalpais High School in Marin County, California."
+    },
+    {
+      "name": "Josh Brooks",
+      "title": "Outfield Coordinator",
+      "order": 2,
+      "bio": "Josh coordinates outfield instruction across the Conifer baseball program."
+    },
+    {
+      "name": "Bryce Fisher",
+      "title": "Hitting Coordinator",
+      "order": 3,
+      "bio": "Bryce coordinates hitting instruction across the Conifer baseball program."
+    },
+    {
+      "name": "Corky Guy",
+      "title": "Pitching Coach",
+      "order": 4,
+      "bio": "Corky works with the Lobos pitching staff."
+    },
+    {
+      "name": "Tyler Harvey",
+      "title": "Catching Coordinator",
+      "order": 5,
+      "bio": "Tyler coordinates catching instruction across the Conifer baseball program."
+    },
+    {
+      "name": "Dave Aldag",
+      "title": "Level 3 Head Coach",
+      "order": 6,
+      "bio": "Dave leads the Lobos Level 3 team."
+    },
+    {
+      "name": "Tom Tracy",
+      "title": "Level 3 Coach",
+      "order": 7,
+      "bio": "Tom coaches with the Lobos Level 3 team."
+    }
+  ],
+  "games": [
+    {
+      "_id": "game-varsity-20270309-montbello",
+      "opponent": "Montbello",
+      "date": "2027-03-09T16:00:00-07:00",
+      "location": "Conifer High School",
+      "isHome": true,
+      "gameType": "varsity",
+      "notes": "Time TBD (afternoon)"
+    },
+    {
+      "_id": "game-varsity-20270311-northfield",
+      "opponent": "Northfield",
+      "date": "2027-03-11T16:15:00-07:00",
+      "location": "Northfield High School",
+      "isHome": false,
+      "gameType": "varsity"
+    },
+    {
+      "_id": "game-varsity-20270313-denversouth",
+      "opponent": "Denver South",
+      "date": "2027-03-13T11:00:00-07:00",
+      "location": "Conifer High School",
+      "isHome": true,
+      "gameType": "varsity"
+    },
+    {
+      "_id": "game-varsity-20270316-golden",
+      "opponent": "Golden",
+      "date": "2027-03-16T16:00:00-06:00",
+      "location": "Golden High School",
+      "isHome": false,
+      "gameType": "varsity"
+    },
+    {
+      "_id": "game-varsity-20270318-georgewashington",
+      "opponent": "George Washington",
+      "date": "2027-03-18T16:00:00-06:00",
+      "location": "Conifer High School",
+      "isHome": true,
+      "gameType": "varsity",
+      "notes": "Time TBD"
+    },
+    {
+      "_id": "game-varsity-20270401-evergreen",
+      "opponent": "Evergreen",
+      "date": "2027-04-01T16:00:00-06:00",
+      "location": "Conifer High School",
+      "isHome": true,
+      "gameType": "varsity"
+    },
+    {
+      "_id": "game-varsity-20270403-summit",
+      "opponent": "Summit",
+      "date": "2027-04-03T11:00:00-06:00",
+      "location": "Summit High School",
+      "isHome": false,
+      "gameType": "varsity"
+    },
+    {
+      "_id": "game-varsity-20270406-greenmountain",
+      "opponent": "Green Mountain",
+      "date": "2027-04-06T16:00:00-06:00",
+      "location": "Green Mountain High School",
+      "isHome": false,
+      "gameType": "varsity"
+    },
+    {
+      "_id": "game-varsity-20270410-centaurus",
+      "opponent": "Centaurus",
+      "date": "2027-04-10T11:00:00-06:00",
+      "location": "Conifer High School",
+      "isHome": true,
+      "gameType": "varsity"
+    },
+    {
+      "_id": "game-varsity-20270417-silvercreek",
+      "opponent": "Silver Creek",
+      "date": "2027-04-17T12:00:00-06:00",
+      "location": "Silver Creek High School",
+      "isHome": false,
+      "gameType": "varsity"
+    },
+    {
+      "_id": "game-varsity-20270422-dakotaridge",
+      "opponent": "Dakota Ridge",
+      "date": "2027-04-22T16:00:00-06:00",
+      "location": "Dakota Ridge High School",
+      "isHome": false,
+      "gameType": "varsity"
+    },
+    {
+      "_id": "game-varsity-20270424-dakotaridge",
+      "opponent": "Dakota Ridge",
+      "date": "2027-04-24T13:00:00-06:00",
+      "location": "Conifer High School",
+      "isHome": true,
+      "gameType": "varsity"
+    },
+    {
+      "_id": "game-varsity-20270427-columbine",
+      "opponent": "Columbine",
+      "date": "2027-04-27T16:00:00-06:00",
+      "location": "Columbine High School",
+      "isHome": false,
+      "gameType": "varsity"
+    },
+    {
+      "_id": "game-varsity-20270429-columbine",
+      "opponent": "Columbine",
+      "date": "2027-04-29T16:00:00-06:00",
+      "location": "Conifer High School",
+      "isHome": true,
+      "gameType": "varsity"
+    },
+    {
+      "_id": "game-varsity-20270501-develyn",
+      "opponent": "D'Evelyn",
+      "date": "2027-05-01T13:00:00-06:00",
+      "location": "D'Evelyn High School",
+      "isHome": false,
+      "gameType": "varsity"
+    },
+    {
+      "_id": "game-varsity-20270504-develyn",
+      "opponent": "D'Evelyn",
+      "date": "2027-05-04T16:00:00-06:00",
+      "location": "Conifer High School",
+      "isHome": true,
+      "gameType": "varsity"
+    },
+    {
+      "_id": "game-varsity-20270506-bearcreek",
+      "opponent": "Bear Creek",
+      "date": "2027-05-06T16:00:00-06:00",
+      "location": "Bear Creek High School",
+      "isHome": false,
+      "gameType": "varsity"
+    },
+    {
+      "_id": "game-varsity-20270508-bearcreek",
+      "opponent": "Bear Creek",
+      "date": "2027-05-08T13:00:00-06:00",
+      "location": "Conifer High School",
+      "isHome": true,
+      "gameType": "varsity"
+    },
+    {
+      "_id": "game-varsity-20270511-lakewood",
+      "opponent": "Lakewood",
+      "date": "2027-05-11T16:00:00-06:00",
+      "location": "Conifer High School",
+      "isHome": true,
+      "gameType": "varsity"
+    },
+    {
+      "_id": "game-varsity-20270513-lakewood",
+      "opponent": "Lakewood",
+      "date": "2027-05-13T16:00:00-06:00",
+      "location": "Lakewood High School",
+      "isHome": false,
+      "gameType": "varsity"
+    },
+    {
+      "_id": "game-jv-20270313-denversouth",
+      "opponent": "Denver South",
+      "date": "2027-03-13T13:30:00-07:00",
+      "location": "Conifer High School",
+      "isHome": true,
+      "gameType": "jv",
+      "notes": "Doubleheader following varsity"
+    },
+    {
+      "_id": "game-jv-20270316-golden",
+      "opponent": "Golden",
+      "date": "2027-03-16T16:00:00-06:00",
+      "location": "Conifer High School",
+      "isHome": true,
+      "gameType": "jv"
+    },
+    {
+      "_id": "game-jv-20270318-georgewashington",
+      "opponent": "George Washington",
+      "date": "2027-03-18T16:00:00-06:00",
+      "location": "George Washington High School",
+      "isHome": false,
+      "gameType": "jv",
+      "notes": "Time TBD"
+    },
+    {
+      "_id": "game-jv-20270401-evergreen",
+      "opponent": "Evergreen",
+      "date": "2027-04-01T16:00:00-06:00",
+      "location": "Evergreen High School",
+      "isHome": false,
+      "gameType": "jv"
+    },
+    {
+      "_id": "game-jv-20270403-summit",
+      "opponent": "Summit",
+      "date": "2027-04-03T13:30:00-06:00",
+      "location": "Summit High School",
+      "isHome": false,
+      "gameType": "jv",
+      "notes": "Follows varsity game"
+    },
+    {
+      "_id": "game-jv-20270406-greenmountain",
+      "opponent": "Green Mountain",
+      "date": "2027-04-06T16:30:00-06:00",
+      "location": "Conifer High School",
+      "isHome": true,
+      "gameType": "jv"
+    },
+    {
+      "_id": "game-jv-20270410-centaurus",
+      "opponent": "Centaurus",
+      "date": "2027-04-10T13:30:00-06:00",
+      "location": "Conifer High School",
+      "isHome": true,
+      "gameType": "jv"
+    },
+    {
+      "_id": "game-jv-20270417-silvercreek",
+      "opponent": "Silver Creek",
+      "date": "2027-04-17T12:00:00-06:00",
+      "location": "Silver Creek High School",
+      "isHome": false,
+      "gameType": "jv",
+      "notes": "Same time as varsity, different field"
+    },
+    {
+      "_id": "game-jv-20270422-dakotaridge",
+      "opponent": "Dakota Ridge",
+      "date": "2027-04-22T16:00:00-06:00",
+      "location": "Conifer High School",
+      "isHome": true,
+      "gameType": "jv"
+    },
+    {
+      "_id": "game-jv-20270424-dakotaridge",
+      "opponent": "Dakota Ridge",
+      "date": "2027-04-24T11:00:00-06:00",
+      "location": "Conifer High School",
+      "isHome": true,
+      "gameType": "jv"
+    },
+    {
+      "_id": "game-jv-20270427-columbine",
+      "opponent": "Columbine",
+      "date": "2027-04-27T16:00:00-06:00",
+      "location": "Conifer High School",
+      "isHome": true,
+      "gameType": "jv"
+    },
+    {
+      "_id": "game-jv-20270429-columbine",
+      "opponent": "Columbine",
+      "date": "2027-04-29T16:00:00-06:00",
+      "location": "Columbine High School",
+      "isHome": false,
+      "gameType": "jv"
+    },
+    {
+      "_id": "game-jv-20270501-develyn",
+      "opponent": "D'Evelyn",
+      "date": "2027-05-01T11:00:00-06:00",
+      "location": "D'Evelyn High School",
+      "isHome": false,
+      "gameType": "jv"
+    },
+    {
+      "_id": "game-jv-20270504-develyn",
+      "opponent": "D'Evelyn",
+      "date": "2027-05-04T16:00:00-06:00",
+      "location": "D'Evelyn High School",
+      "isHome": false,
+      "gameType": "jv"
+    },
+    {
+      "_id": "game-jv-20270506-bearcreek",
+      "opponent": "Bear Creek",
+      "date": "2027-05-06T16:00:00-06:00",
+      "location": "Conifer High School",
+      "isHome": true,
+      "gameType": "jv"
+    },
+    {
+      "_id": "game-jv-20270508-bearcreek",
+      "opponent": "Bear Creek",
+      "date": "2027-05-08T11:00:00-06:00",
+      "location": "Conifer High School",
+      "isHome": true,
+      "gameType": "jv"
+    },
+    {
+      "_id": "game-jv-20270511-lakewood",
+      "opponent": "Lakewood",
+      "date": "2027-05-11T16:00:00-06:00",
+      "location": "Lakewood High School",
+      "isHome": false,
+      "gameType": "jv"
+    },
+    {
+      "_id": "game-jv-20270513-lakewood",
+      "opponent": "Lakewood",
+      "date": "2027-05-13T16:00:00-06:00",
+      "location": "Conifer High School",
+      "isHome": true,
+      "gameType": "jv"
+    }
+  ]
+}

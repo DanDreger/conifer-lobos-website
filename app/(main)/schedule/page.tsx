@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { client, urlFor } from "@/lib/sanity";
 import { gamesQuery, allEventsQuery } from "@/lib/queries";
 import { getSeasonYear } from "@/lib/season";
+import ScheduleClient from "./ScheduleClient";
 
 export const metadata: Metadata = { title: "Schedule & Events | Conifer Lobos Baseball" };
 export const revalidate = 60;
@@ -13,15 +14,6 @@ async function getData() {
     client.fetch(allEventsQuery).catch(() => []),
   ]);
   return { games, events };
-}
-
-function formatGameDate(dateStr: string) {
-  const d = new Date(dateStr);
-  return {
-    day: d.toLocaleDateString("en-US", { weekday: "short" }),
-    date: d.toLocaleDateString("en-US", { month: "short", day: "numeric" }),
-    time: d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }),
-  };
 }
 
 function formatEventDate(dateStr: string) {
@@ -61,73 +53,7 @@ export default async function SchedulePage() {
           <h2 className="font-barlow-condensed font-bold uppercase text-[#111111] text-4xl mb-8">
             Game Schedule
           </h2>
-
-          {games.length === 0 ? (
-            <p className="font-barlow text-[#9E9E9E]">Schedule coming soon.</p>
-          ) : (
-            <div className="divide-y divide-[#e0e0e0] border border-[#e0e0e0] rounded-xl overflow-hidden">
-              {games.map((game: any) => {
-                const { day, date, time } = formatGameDate(game.date);
-                return (
-                  <div
-                    key={game._id}
-                    className="flex items-center gap-4 px-5 py-4 bg-white hover:bg-[#F5F0E4] transition-colors"
-                  >
-                    {/* Date */}
-                    <div className="flex-shrink-0 w-20">
-                      <p className="font-barlow-condensed font-bold text-[#1B5E20] text-lg uppercase leading-none">
-                        {date}
-                      </p>
-                      <p className="font-barlow text-[#9E9E9E] text-xs mt-0.5">
-                        {day} · {time}
-                      </p>
-                    </div>
-
-                    {/* Opponent */}
-                    <div className="flex-1 min-w-0">
-                      <p className="font-barlow font-semibold text-[#111111] text-sm truncate">
-                        {game.opponent}
-                      </p>
-                      {game.location && (
-                        <p className="font-barlow text-[#9E9E9E] text-xs mt-0.5 truncate">
-                          {game.location}
-                        </p>
-                      )}
-                    </div>
-
-                    {/* Badges + result */}
-                    <div className="flex items-center gap-2 flex-shrink-0">
-                      <span
-                        className={`font-barlow font-semibold text-xs px-2 py-0.5 rounded ${
-                          game.isHome
-                            ? "bg-[#C8EFCA] text-[#1B5E20]"
-                            : "bg-[#F5F0E4] text-[#4A4A4A]"
-                        }`}
-                      >
-                        {game.isHome ? "Home" : "Away"}
-                      </span>
-                      {game.gameType && (
-                        <span className="font-barlow font-semibold text-xs text-[#9E9E9E] uppercase">
-                          {game.gameType}
-                        </span>
-                      )}
-                      {game.result && (
-                        <span
-                          className={`font-barlow font-semibold text-xs px-2 py-0.5 rounded ${
-                            game.result.startsWith("W")
-                              ? "bg-[#C8EFCA] text-[#1B5E20]"
-                              : "bg-[#f5e4e4] text-[#9e2020]"
-                          }`}
-                        >
-                          {game.result}
-                        </span>
-                      )}
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          )}
+          <ScheduleClient games={games} />
         </div>
       </section>
 
