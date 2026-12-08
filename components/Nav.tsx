@@ -19,6 +19,8 @@ const navItems: NavItem[] = [
       { label: "Coaches", href: "/team#coaches" },
       { label: "Boosters", href: "/boosters" },
       { label: "Future Lobos", href: "/future-lobos" },
+      { label: "Legendary Lobos", href: "/legendary-lobos" },
+      { label: "Contact", href: "/#contact" },
     ],
   },
   { kind: "link", label: "Schedule & Events", href: "/schedule" },
@@ -99,12 +101,6 @@ export default function Nav() {
             )
           )}
 
-          <Link
-            href="#contact"
-            className="bg-[#1B5E20] hover:bg-[#1B5E20]/85 text-white font-barlow font-semibold text-sm uppercase px-4 py-2 rounded transition-colors"
-          >
-            Donate
-          </Link>
         </div>
 
         {/* Mobile hamburger */}
@@ -165,15 +161,6 @@ export default function Nav() {
             )
           )}
 
-          <div className="pt-2">
-            <Link
-              href="#contact"
-              className="block text-center bg-[#1B5E20] text-white font-barlow font-semibold text-sm uppercase px-4 py-2 rounded"
-              onClick={closeAll}
-            >
-              Donate
-            </Link>
-          </div>
         </div>
       )}
     </nav>

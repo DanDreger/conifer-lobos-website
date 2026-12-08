@@ -229,8 +229,8 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 5. Contact — unchanged */}
-      <section id="contact" className="bg-white py-16">
+      {/* 5. Contact */}
+      <section id="contact" className="bg-white py-16 scroll-mt-14">
         <div className="max-w-7xl mx-auto px-4">
           <p className="font-barlow font-semibold uppercase text-[11px] tracking-[0.1em] text-[#9E9E9E] mb-2">
             Get in Touch

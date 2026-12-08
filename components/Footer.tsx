@@ -6,6 +6,7 @@ const footerLinks = [
   { label: "Boosters", href: "/boosters" },
   { label: "Records", href: "/records" },
   { label: "Future Lobos", href: "/future-lobos" },
+  { label: "Legendary Lobos", href: "/legendary-lobos" },
   { label: "Schedule", href: "/schedule" },
   { label: "Fundraising", href: "/fundraising" },
   { label: "Player Info", href: "/player-info" },
