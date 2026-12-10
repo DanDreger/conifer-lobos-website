@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { INSTAGRAM_URL } from "@/lib/social";
 
 export const metadata: Metadata = { title: "Fundraising | Conifer Lobos Baseball" };
 
@@ -79,15 +80,25 @@ export default function FundraisingPage() {
             </div>
           </div>
 
+          <div className="mt-6 bg-[#C8EFCA] border border-[#7BC47F] rounded-xl p-6">
+            <p className="font-barlow text-[#4A4A4A] text-sm leading-relaxed mb-4">
+              Boosters has arranged for select times in front of Big R to sell vouchers.
+            </p>
+            <a
+              href="https://www.signupgenius.com/go/9040A49AEAB22A13-67897646-rockies#/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-block bg-[#1B5E20] hover:bg-[#1B5E20]/85 text-white font-barlow font-semibold uppercase text-sm px-5 py-2.5 rounded transition-colors"
+            >
+              Pick A Time
+            </a>
+          </div>
+
           <div className="mt-6 pt-6 border-t border-[#e0e0e0]">
             <p className="font-barlow font-semibold text-[#111111] text-sm mb-2">Questions? Contact:</p>
             <p className="font-barlow text-[#4A4A4A] text-sm">
               Karen Kitchner —{" "}
               <a href="tel:6077256565" className="text-[#1B5E20] hover:underline">607-725-6565</a>
-            </p>
-            <p className="font-barlow text-[#4A4A4A] text-sm">
-              Christina Haydon —{" "}
-              <a href="tel:2087247448" className="text-[#1B5E20] hover:underline">208-724-7448</a>
             </p>
             <a
               href="mailto:lobosrockiesvouchers@gmail.com"
@@ -129,12 +140,6 @@ export default function FundraisingPage() {
             ))}
           </div>
 
-          <div className="mt-6 pt-6 border-t border-[#e0d8c8]">
-            <p className="font-barlow text-[#4A4A4A] text-sm">
-              Questions? Contact Suzzette Rummell —{" "}
-              <a href="tel:3039071186" className="text-[#1B5E20] hover:underline">(303) 907-1186</a>
-            </p>
-          </div>
         </div>
       </section>
 
@@ -148,7 +153,7 @@ export default function FundraisingPage() {
             Safeway Rewards Program
           </h2>
           <p className="font-barlow text-[#4A4A4A] text-base leading-relaxed">
-            Purchase a Safeway Reward Gift Card from Conifer Baseball Boosters for <strong>$5.00</strong>. Load up to $500 and use it at any Safeway or Albertsons store. <strong>5% of every purchase</strong> is donated back to the program.
+            Get a free Safeway Reward Gift Card from Conifer Baseball Boosters. Load up to $500 and use it at any Safeway or Albertsons store. <strong>5% of every purchase</strong> is donated back to the program — at no extra cost to you.
           </p>
 
           <div className="mt-6 bg-[#C8EFCA] border border-[#7BC47F] rounded-xl p-6 space-y-1">
@@ -157,8 +162,8 @@ export default function FundraisingPage() {
             </p>
             <p className="font-barlow text-[#4A4A4A] text-sm">Cards are available at the Snack Shack at home games.</p>
             <p className="font-barlow text-[#4A4A4A] text-sm">
-              Or contact Suzzette Rummell —{" "}
-              <a href="tel:3039071186" className="text-[#1B5E20] hover:underline">(303) 907-1186</a>
+              Or contact Jesi Antanies —{" "}
+              <a href="mailto:jsantanies@gmail.com" className="text-[#1B5E20] hover:underline">jsantanies@gmail.com</a>
             </p>
           </div>
         </div>
@@ -180,7 +185,9 @@ export default function FundraisingPage() {
             Slash is a dual-benefit fundraiser: it reduces wildfire risk for our community and directly funds the baseball program.
           </p>
           <p className="font-barlow text-[#9E9E9E] text-sm mt-6">
-            Dates TBA — follow us on Instagram and Facebook for announcements.
+            Dates TBA — follow us on{" "}
+            <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="text-[#1B5E20] hover:underline">Instagram</a>
+            {" "}for announcements.
           </p>
         </div>
       </section>

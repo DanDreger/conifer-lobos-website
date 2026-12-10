@@ -4,6 +4,7 @@ import { allUpcomingEventsQuery, allNewsQuery } from "@/lib/queries";
 import WhatsGoingOnSlider, {
   type SliderSlide,
 } from "@/components/WhatsGoingOnSlider";
+import { INSTAGRAM_URL } from "@/lib/social";
 
 export const revalidate = 60;
 
@@ -280,7 +281,7 @@ export default async function HomePage() {
               >
                 cbb.treas@gmail.com
               </a>
-              <p className="font-barlow text-[#9E9E9E] text-xs mt-2">P. O. Box 125, Conifer, CO 80433-0125</p>
+              <p className="font-barlow text-[#9E9E9E] text-xs mt-2">PO Box 193, Morrison, CO 80465</p>
             </div>
             <div className="bg-[#F5F0E4] border border-[#e0d8c8] rounded-xl p-6">
               <p className="font-barlow font-semibold uppercase text-[#9E9E9E] text-[11px] tracking-[0.1em] mb-1">
@@ -288,21 +289,12 @@ export default async function HomePage() {
               </p>
               <div className="flex gap-3 mt-2">
                 <a
-                  href="https://instagram.com"
+                  href={INSTAGRAM_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="font-barlow font-semibold text-sm text-[#1B5E20] hover:underline"
                 >
                   Instagram
-                </a>
-                <span className="text-[#9E9E9E]">/</span>
-                <a
-                  href="https://facebook.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-barlow font-semibold text-sm text-[#1B5E20] hover:underline"
-                >
-                  Facebook
                 </a>
               </div>
             </div>

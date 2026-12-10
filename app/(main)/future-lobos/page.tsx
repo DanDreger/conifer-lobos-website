@@ -60,19 +60,14 @@ export default function FutureLobosPage() {
       <section className="bg-[#F5F0E4] py-16">
         <div className="max-w-3xl mx-auto px-4">
           <p className="font-barlow font-semibold uppercase text-[11px] tracking-[0.1em] text-[#9E9E9E] mb-2">
-            Community Event
+            Past Event
           </p>
           <h2 className="font-barlow-condensed font-bold uppercase text-[#111111] text-4xl mb-6">
             Future Lobos Night
           </h2>
           <p className="font-barlow text-[#4A4A4A] text-base leading-relaxed">
-            Future Lobos Night is our annual event where young players get to
-            experience a game alongside the varsity team. Kids run the bases,
-            meet the players, and get a taste of what it&apos;s like to be a Lobo.
-            It&apos;s a great night for the whole family.
-          </p>
-          <p className="font-barlow text-[#9E9E9E] text-sm mt-4">
-            Date TBA — follow us on Instagram and Facebook for announcements.
+            Future Lobos Night has passed. Visit us next year at our booth to
+            learn more about the Conifer baseball program.
           </p>
         </div>
       </section>
